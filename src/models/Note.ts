@@ -1,0 +1,29 @@
+import mongoose, { Document, Schema, Types } from "mongoose";
+
+
+export interface INote extends Document {
+    content: string
+    createdBy: Types.ObjectId
+    task: Types.ObjectId
+}
+
+const NoteSchema: Schema = new Schema({
+    content: { 
+        type: String,
+        required: true
+    }, 
+    createdBy:{
+        type: Types.ObjectId,
+        ref: 'User',
+        requiered: true
+    },
+    task: {
+        type: Types.ObjectId,
+        ref: 'Task',
+        requiered: true
+    }
+}, {timestamps: true})
+
+const Note = mongoose.model<INote>('Note', NoteSchema)
+
+export default Note;
